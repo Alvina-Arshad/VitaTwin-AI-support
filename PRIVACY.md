@@ -1,6 +1,6 @@
 # VitaTwin AI for Jira: privacy policy
 
-**Publisher:** Alvina (independent developer) · **Contact:** see section 9 · **Effective date:** 14 December 2026
+**Publisher:** Alvina (independent developer) · **Contact:** see section 9 · **Effective date:** 14 December 2026 · **Last updated:** 14 December 2026
 
 ## 1. What VitaTwin is
 VitaTwin AI for Jira ("the app") is an Atlassian Forge app. It runs entirely on Atlassian's infrastructure ("Runs on Atlassian"). The publisher operates **no servers**, and the app sends **no data outside Atlassian**.
@@ -8,8 +8,12 @@ VitaTwin AI for Jira ("the app") is an Atlassian Forge app. It runs entirely on 
 ## 2. Data the app stores
 All data is stored in Atlassian Forge storage, **scoped to the installation (your site)**. The publisher cannot access it.
 - Research records you create or import (studies, specimens as batch counts, equipment, datasets, incidents, relationships). The app is designed for **synthetic or de-identified operational research data**. Do not store patient-identifiable information. The importer rejects common personal-data patterns, but no pattern check can guarantee their absence.
-- Analysis results, saved runs, approvals, review decisions, Evidence Passports and an audit trail. These reference Atlassian **account IDs**, which the app resolves to display names only for display.
+- Analysis results, saved runs, approvals, review decisions, Evidence Passports and an audit trail. These reference Atlassian **account IDs** (never names or email addresses). Display names are fetched from Atlassian when shown. Evidence Passports record people only as pseudonyms.
 - Role assignments that you configure (which Atlassian accounts hold which research role).
+- Free-text fields you write (comments, justifications, notes). Do not enter personal or patient information.
+
+## 2a. Personal data reporting and closed accounts
+The app reports the account IDs it stores to Atlassian every week through Atlassian's Personal data reporting API. When Atlassian reports that an account was closed, the app removes that account from role assignments and replaces it with "erased-account" in its records; Evidence Passports then show "Erased user" and remain verifiable.
 
 ## 3. Data the app reads from Atlassian
 Using your own permissions: Jira projects, issue types and the status of work items the app created; user search for role assignment; and Teamwork Graph information about your Atlassian teams and related Jira work (Preview API).
