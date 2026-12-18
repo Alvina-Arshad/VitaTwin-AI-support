@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">ScienTwin AI architecture</title>
+  <desc id="d">Three channels (the Jira Custom UI, Rovo agents and external MCP clients) call Forge functions that use one shared, deterministic TypeScript core. The core reads and writes Forge hosted storage and calls Atlassian APIs as the signed-in user. There are no external servers.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8494a8"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h1 { font-size: 34px; font-weight: 700; fill: #0b1628; }
+      .sub { font-size: 18px; fill: #52647a; }
+      .pill { font-size: 15px; font-weight: 600; fill: #0f766e; }
+      .bh { font-size: 21px; font-weight: 700; fill: #0b1628; }
+      .bl { font-size: 15.5px; fill: #142438; }
+      .badge { font-size: 13px; font-weight: 700; }
+      .band { font-size: 16px; fill: #ffffff; }
+      .bandb { font-size: 16px; fill: #ffffff; font-weight: 700; }
+      .ch { font-size: 23px; font-weight: 700; fill: #115e59; }
+      .cs { font-size: 15px; fill: #36506a; }
+      .ct { font-size: 16px; font-weight: 700; fill: #0b1628; }
+      .cd { font-size: 13.5px; fill: #52647a; }
+      .foot { font-size: 15px; fill: #52647a; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f5f8fc"/>
+
+  <!-- Title -->
+  <text x="60" y="70" class="h1">ScienTwin AI · architecture</text>
+  <text x="60" y="104" class="sub">One deterministic TypeScript core serves the Jira app, the Rovo agents and external MCP clients. Everything runs on Atlassian Forge.</text>
+
+  <!-- Flow strip -->
+  <g>
+    <rect x="60" y="134" width="220" height="40" rx="20" fill="#ffffff" stroke="#9ed9d1" stroke-width="1.5"/>
+    <text x="170" y="159" text-anchor="middle" class="pill">Operational failure</text>
+    <rect x="312" y="134" width="220" height="40" rx="20" fill="#ffffff" stroke="#9ed9d1" stroke-width="1.5"/>
+    <text x="422" y="159" text-anchor="middle" class="pill">Research dependencies</text>
+    <rect x="564" y="134" width="220" height="40" rx="20" fill="#ffffff" stroke="#9ed9d1" stroke-width="1.5"/>
+    <text x="674" y="159" text-anchor="middle" class="pill">Statistical consequence</text>
+    <rect x="816" y="134" width="220" height="40" rx="20" fill="#ffffff" stroke="#9ed9d1" stroke-width="1.5"/>
+    <text x="926" y="159" text-anchor="middle" class="pill">Simulated recovery</text>
+    <rect x="1068" y="134" width="220" height="40" rx="20" fill="#ffffff" stroke="#9ed9d1" stroke-width="1.5"/>
+    <text x="1178" y="159" text-anchor="middle" class="pill">Human-approved action</text>
+    <rect x="1320" y="134" width="220" height="40" rx="20" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="1430" y="159" text-anchor="middle" class="pill" fill="#ffffff" style="fill:#ffffff">Reproducible evidence</text>
+    <g stroke="#8494a8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <line x1="284" y1="154" x2="306" y2="154"/>
+      <line x1="536" y1="154" x2="558" y2="154"/>
+      <line x1="788" y1="154" x2="810" y2="154"/>
+      <line x1="1040" y1="154" x2="1062" y2="154"/>
+      <line x1="1292" y1="154" x2="1314" y2="154"/>
+    </g>
+  </g>
+
+  <!-- Row 1: channels -->
+  <g>
+    <rect x="60" y="212" width="466" height="146" rx="14" fill="#ffffff" stroke="#dce4ee" stroke-width="1.5"/>
+    <rect x="60" y="212" width="6" height="146" rx="3" fill="#2563eb"/>
+    <text x="86" y="250" class="bh">Jira · Custom UI</text>
+    <rect x="352" y="231" width="152" height="26" rx="13" fill="#eaf1ff"/>
+    <text x="428" y="249" text-anchor="middle" class="badge" fill="#1d4ed8" style="fill:#1d4ed8">role-checked writes</text>
+    <text x="86" y="284" class="bl">jira:globalPage: the ScienTwin workspace</text>
+    <text x="86" y="311" class="bl">jira:issueContext: evidence trace on Jira tasks</text>
+    <text x="86" y="338" class="bl">React 19 · TypeScript · Vite · @forge/bridge</text>
+
+    <rect x="567" y="212" width="466" height="146" rx="14" fill="#ffffff" stroke="#dce4ee" stroke-width="1.5"/>
+    <rect x="567" y="212" width="6" height="146" rx="3" fill="#7c3aed"/>
+    <text x="593" y="250" class="bh">Rovo</text>
+    <rect x="921" y="231" width="90" height="26" rx="13" fill="#dcfce7"/>
+    <text x="966" y="249" text-anchor="middle" class="badge" fill="#15803d" style="fill:#15803d">read-only</text>
+    <text x="593" y="284" class="bl">Research Sentinel agent: investigates incidents</text>
+    <text x="593" y="311" class="bl">Evidence Auditor agent: audits approved decisions</text>
+    <text x="593" y="338" class="bl">5 skills · 16 actions</text>
+
+    <rect x="1074" y="212" width="466" height="146" rx="14" fill="#ffffff" stroke="#dce4ee" stroke-width="1.5"/>
+    <rect x="1074" y="212" width="6" height="146" rx="3" fill="#0d9488"/>
+    <text x="1100" y="250" class="bh">External MCP clients</text>
+    <rect x="1428" y="231" width="90" height="26" rx="13" fill="#dcfce7"/>
+    <text x="1473" y="249" text-anchor="middle" class="badge" fill="#15803d" style="fill:#15803d">read-only</text>
+    <text x="1100" y="284" class="bl">rovo:mcp through Atlassian's MCP gateway</text>
+    <text x="1100" y="311" class="bl">the same 16 tools as the Rovo actions</text>
+    <text x="1100" y="338" class="bl">admin opt-in · per-user OAuth consent</text>
+  </g>
+
+  <g stroke="#8494a8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="293" y1="360" x2="293" y2="394"/>
+    <line x1="800" y1="360" x2="800" y2="394"/>
+    <line x1="1307" y1="360" x2="1307" y2="394"/>
+  </g>
+
+  <!-- Row 2: Forge functions -->
+  <rect x="60" y="398" width="1480" height="58" rx="12" fill="#111e31"/>
+  <text x="800" y="433" text-anchor="middle"><tspan class="bandb">Forge functions (Node.js 24)</tspan><tspan class="band">   ·   input validated on the server   ·   approvals and releases need a research role   ·   AI channels cannot write research data</tspan></text>
+
+  <g stroke="#8494a8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="800" y1="458" x2="800" y2="490"/>
+  </g>
+
+  <!-- Row 3: shared core -->
+  <rect x="60" y="494" width="1480" height="222" rx="16" fill="#ddf4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="84" y="530" class="ch">Shared TypeScript core: pure functions, seeded randomness</text>
+  <text x="84" y="557" class="cs">Identical numbers on every channel (checked by a cross-channel test). Every saved run records its input hash, seed, engine versions and output fingerprint.</text>
+  <g>
+    <rect x="84" y="576" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="100" y="600" class="ct">Dependency graph</text>
+    <text x="100" y="622" class="cd">scientific blast radius with explained paths</text>
+    <rect x="446" y="576" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="462" y="600" class="ct">Statistical integrity</text>
+    <text x="462" y="622" class="cd">power, MDE, required n, unequal loss</text>
+    <rect x="808" y="576" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="824" y="600" class="ct">Monte Carlo</text>
+    <text x="824" y="622" class="cd">seeded, up to 10,000 iterations</text>
+    <rect x="1170" y="576" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="1186" y="600" class="ct">Discrete-event simulation</text>
+    <text x="1186" y="622" class="cd">lab queues, repairs, backup equipment</text>
+
+    <rect x="84" y="644" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="100" y="668" class="ct">Recovery optimizer</text>
+    <text x="100" y="690" class="cd">constraints, trade-off set, rejection reasons</text>
+    <rect x="446" y="644" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="462" y="668" class="ct">Plan uncertainty</text>
+    <text x="462" y="690" class="cd">plans compared on shared simulated scenarios</text>
+    <rect x="808" y="644" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="824" y="668" class="ct">Governance</text>
+    <text x="824" y="690" class="cd">circuit breaker, approval bound to the plan</text>
+    <rect x="1170" y="644" width="346" height="58" rx="10" fill="#ffffff" stroke="#9ed9d1"/>
+    <text x="1186" y="668" class="ct">Evidence Passport</text>
+    <text x="1186" y="690" class="cd">replay, SHA-256 fingerprints, verification</text>
+  </g>
+
+  <g stroke="#8494a8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="420" y1="718" x2="420" y2="752"/>
+    <line x1="1180" y1="718" x2="1180" y2="752"/>
+  </g>
+
+  <!-- Row 4: storage and Atlassian APIs -->
+  <g>
+    <rect x="60" y="756" width="720" height="146" rx="14" fill="#ffffff" stroke="#dce4ee" stroke-width="1.5"/>
+    <rect x="60" y="756" width="6" height="146" rx="3" fill="#0b1628"/>
+    <text x="86" y="794" class="bh">Forge hosted storage</text>
+    <rect x="590" y="775" width="168" height="26" rx="13" fill="#ebf1f7"/>
+    <text x="674" y="793" text-anchor="middle" class="badge" fill="#142438" style="fill:#142438">installation-scoped</text>
+    <text x="86" y="828" class="bl">Custom Entities with indexes, plus the key-value store</text>
+    <text x="86" y="855" class="bl">research catalog, saved runs, incidents, integrity holds, passports</text>
+    <text x="86" y="882" class="bl">follows the site's data residency; the publisher has no access</text>
+
+    <rect x="820" y="756" width="720" height="146" rx="14" fill="#ffffff" stroke="#dce4ee" stroke-width="1.5"/>
+    <rect x="820" y="756" width="6" height="146" rx="3" fill="#2563eb"/>
+    <text x="846" y="794" class="bh">Atlassian APIs, as the signed-in user</text>
+    <text x="846" y="828" class="bl">Jira REST: corrective tasks only after a person confirms them</text>
+    <text x="846" y="855" class="bl">Teamwork Graph (Preview): responding teams, confirmed or candidate</text>
+    <text x="846" y="882" class="bl">Personal data reporting API: weekly, closed accounts erased</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="800" y="950" text-anchor="middle" class="foot">Runs on Atlassian: no external servers, no outbound calls  ·  synthetic demo data only  ·  not clinical decision support  ·  fingerprints are checksums, not signatures</text>
+</svg>
