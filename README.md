@@ -79,7 +79,7 @@ Read-only live calculations found 43 invalid observations, an 18-percentage-poin
 
 ## From decision to evidence
 
-In the completed freezer demonstration, eight approved Jira corrective tasks were created and completed; a repeated creation request found no new tasks. Evidence Passport v3 verified its stored fingerprint and all five referenced runs. The independent audit returned **supported with two caveats**: a documented single-reviewer demo waiver and an older optimizer engine version. Four of five runs reproduced; the engine-version difference was reported rather than hidden.
+In the completed freezer demonstration, eight approved Jira corrective tasks were created and completed, and the Jira board showed exactly those eight items, without duplicates. Evidence Passport v3 verified its stored fingerprint and all five referenced runs. The independent audit returned **supported with two caveats**: a documented single-reviewer demo waiver and an older optimizer engine version. Four of five runs reproduced; the engine-version difference was reported rather than hidden.
 
 ![Verified Evidence Passport in the deployed demo installation](docs/screens/highlight-3-evidence-passport.png)
 
@@ -120,7 +120,7 @@ Site administrators can download everything ScienTwin stores for their site as o
 ## Installation and evaluation
 
 - **Codegeist judges:** use the controlled installation link and configuration details in the submission, then follow the [evaluation guide](JUDGE_GUIDE.md).
-- **Marketplace:** a separate registration of the same release (Forge 3.3.0) is being submitted to Atlassian Marketplace as "ScienTwin AI for Jira". As of 18 December 2026 it is not yet approved or listed; this page will link to the listing once Atlassian approves it.
+- **Marketplace:** "ScienTwin AI for Jira", a separate registration of the same release (Forge 3.3.0), was **submitted for Marketplace review** on 18 December 2026. It is not listed until Atlassian approves it; this page will link to the listing then.
 - **External MCP:** administrator enablement and individual Atlassian authorization are required. See the [client toolkit](mcp-toolkit/README.md).
 
 ## Responsible use and limitations
